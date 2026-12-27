@@ -1,0 +1,42 @@
+package com.example.demo.service;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+
+import com.example.demo.models.Product;
+import com.example.demo.models.User;
+
+@Service
+public class AggregatorService {
+
+    @Autowired
+    private RestTemplate restTemplate;
+
+    public Map<String, Object> getUserAndProduct() {
+
+        // Call User Microservice
+        User user = restTemplate.getForObject(
+                "http://localhost:8081/users",
+                User.class
+        );
+
+        // Call Product Microservice
+        Product product = restTemplate.getForObject(
+                "http://localhost:8082/products",
+                Product.class
+        );
+
+        // Combine response
+        Map<String, Object> response =
+                new HashMap<>();
+
+        response.put("user", user);
+        response.put("product", product);
+
+        return response;
+    }
+}

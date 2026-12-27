@@ -1,0 +1,3 @@
+spring.application.name=Aggregated-service-restTemplate
+
+server.port=
